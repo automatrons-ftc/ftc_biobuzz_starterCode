@@ -7,6 +7,6 @@ public class Tuning {
     // Tuners go here
     @Tuner
     public static Procedure mecanumTuner() {
-        return new MecanumTuner();
+        return new org.firstinspires.ftc.teamcode.pedro.procedures.MecanumTuner();
     }
 }
