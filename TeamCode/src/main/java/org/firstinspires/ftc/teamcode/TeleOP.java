@@ -15,11 +15,11 @@ import org.firstinspires.ftc.teamcode.Mechanisms.RobotIMU;
 import org.firstinspires.ftc.teamcode.Mechanisms.Turret;
 import org.firstinspires.ftc.teamcode.Mechanisms.TurretNew;
 import org.firstinspires.ftc.teamcode.Tools.Pedro.Constants;
-
+import org.firstinspires.ftc.teamcode.Mechanisms.ShootingZone;
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 
-@TeleOp(name="Basic: Omni Linear OpMode", group="Linear OpMode")
+@TeleOp(name="OpMode 1", group="Linear OpMode")
 public class TeleOP extends LinearOpMode {
     private Drivetrain drivetrain;
 //    private Hood hood;

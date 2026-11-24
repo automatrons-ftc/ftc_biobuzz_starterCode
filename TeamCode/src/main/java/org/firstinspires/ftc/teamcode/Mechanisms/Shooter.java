@@ -4,19 +4,19 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.pedropathing.math.Pose;
+import org.firstinspires.ftc.teamcode.Mechanisms.ShootingZone;
 
 public class Shooter {
 
     private DcMotor motor1;
-
     private double shooterPower = 0.5;
-
     private boolean motorOn;
-
     private boolean wasPressedRT;
     private boolean wasPressedUp;
     private boolean wasPressedRight;
     private boolean wasPressedDown;
+
 
     public void init(HardwareMap hwMap) {
         motor1 = hwMap.get(DcMotor.class, "shooter");
@@ -27,7 +27,18 @@ public class Shooter {
         motor1.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
     }
 
-    public void update(Gamepad gamepad) {
+    public void update(Gamepad gamepad,
+                       Pose robotPose,
+                       double goalX,
+                       double goalY) {
+
+        double robotX = robotPose.x();
+        double robotY = robotPose.y();
+
+        //apostash
+        double dx = goalX - robotX;
+        double dy = goalY - robotY;
+
 
         if (gamepad.dpad_up && !wasPressedUp) {
             shooterPower = 0.5;
@@ -42,7 +53,10 @@ public class Shooter {
             motorOn = !motorOn;
         }
 
-        motor1.setPower(motorOn ? shooterPower : 0.0);
+        boolean inShootingZone = ShootingZone.isInside(robotPose);
+        motor1.setPower(
+                motorOn && inShootingZone ? shooterPower : 0.0
+        );
         wasPressedRT = gamepad.right_bumper;
         wasPressedUp = gamepad.dpad_up;
         wasPressedRight = gamepad.dpad_right;

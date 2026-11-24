@@ -135,22 +135,22 @@ public class TurretNew {
         telemetry.addData("Robot X", robotX);
         telemetry.addData("Robot Y", robotY);
 
-        telemetry.addData("Robot Heading", robotHeading);
-
-        telemetry.addData("Goal Angle", goalAngle);
-
-        telemetry.addData("Required Turret Angle", turretAngle);
-
-        telemetry.addData("Limited Turret Angle", limitedAngle);
-
-        telemetry.addData("Can Aim At Goal", canAimAtGoal);
-
-        telemetry.addData("Target Position", desiredPosition);
-
-        telemetry.addData(
-                "Current Position",
-                turretMotor.getCurrentPosition()
-        );
+//        telemetry.addData("Robot Heading", robotHeading);
+//
+//        telemetry.addData("Goal Angle", goalAngle);
+//
+//        telemetry.addData("Required Turret Angle", turretAngle);
+//
+//        telemetry.addData("Limited Turret Angle", limitedAngle);
+//
+//        telemetry.addData("Can Aim At Goal", canAimAtGoal);
+//
+//        telemetry.addData("Target Position", desiredPosition);
+//
+//        telemetry.addData(
+//                "Current Position",
+//                turretMotor.getCurrentPosition()
+//        );
     }
 
     private void zeroing() {
@@ -211,10 +211,10 @@ public class TurretNew {
 
         double error = desiredPosition - currentPosition;
 
-        telemetry.addData(
-                "Turret Error (degrees)",
-                error / TICKS_PER_DEGREE
-        );
+//        telemetry.addData(
+//                "Turret Error (degrees)",
+//                error / TICKS_PER_DEGREE
+//        );
 
         telemetry.addData("Turret Power", power);
     }
