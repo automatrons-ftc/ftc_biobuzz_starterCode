@@ -7,12 +7,11 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.Mechanisms.AutoShooter;
 import org.firstinspires.ftc.teamcode.Mechanisms.Beam;
 import org.firstinspires.ftc.teamcode.Mechanisms.Drivetrain;
-import org.firstinspires.ftc.teamcode.Mechanisms.Hood;
 import org.firstinspires.ftc.teamcode.Mechanisms.Hood2;
 import org.firstinspires.ftc.teamcode.Mechanisms.Intake;
-import org.firstinspires.ftc.teamcode.Mechanisms.RobotIMU;
+import org.firstinspires.ftc.teamcode.Tools.RobotIMU;
 //import org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
-import org.firstinspires.ftc.teamcode.Mechanisms.Turret;
+import org.firstinspires.ftc.teamcode.Trashcan.Turret;
 import org.firstinspires.ftc.teamcode.Mechanisms.TurretNew;
 import org.firstinspires.ftc.teamcode.Tools.Pedro.Constants;
 import org.firstinspires.ftc.teamcode.Mechanisms.ShootingZone;
@@ -30,9 +29,8 @@ public class TeleOP extends LinearOpMode {
     private Turret turret;
     private TurretNew turretNew;
     private AutoShooter autoShooter;
-    //private Shooter shooter;
-    //private ShooterNew shooterNew;
     private Follower follower;
+
 
     @Override
     public void runOpMode() {
@@ -40,19 +38,13 @@ public class TeleOP extends LinearOpMode {
         telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
 
         drivetrain = new Drivetrain(hardwareMap, telemetry);
-//        hood = new Hood(hardwareMap, telemetry);
         imu = new RobotIMU(hardwareMap, telemetry);
         beam = new Beam(hardwareMap, telemetry);
         intake = new Intake(hardwareMap, telemetry, beam);
         hood2 = new Hood2(hardwareMap, telemetry);
         follower = Constants.create(hardwareMap);
-        //turret = new Turret(hardwareMap, telemetry);
         turretNew = new TurretNew(hardwareMap, telemetry);
         autoShooter = new AutoShooter(hardwareMap, telemetry, intake, beam);
-        //shooterNew = new ShooterNew();
-        //shooterNew.init(hardwareMap);
-        //shooter.init(hardwareMap);
-        //shooter = new Shooter();
         waitForStart();
 
         while (opModeIsActive()) {
@@ -81,18 +73,11 @@ public class TeleOP extends LinearOpMode {
                     gamepad1.options,
                     gamepad1.y
             );
-            //shooter.update(
-            //        gamepad1
-            //);
-
-
+            boolean inShootingZone = ShootingZone.isInside(follower.pose());
+            telemetry.addData("In Shooting Zone", inShootingZone);
             beam.update();
             intake.update(gamepad1.right_bumper);
-            //turret.update(gamepad1.a, gamepad1.b);
             autoShooter.update(gamepad1.left_bumper);
-            //shooterNew.update(gamepad1);
-            //telemetry.addData("shooter power", shooterNew.getShooterPower());
-            //telemetry.addData("shooter", shooterNew.isMotorOn());
             telemetry.update();
         }
     }

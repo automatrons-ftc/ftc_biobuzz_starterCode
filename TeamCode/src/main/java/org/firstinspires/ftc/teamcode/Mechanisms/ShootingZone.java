@@ -1,8 +1,6 @@
 
 package org.firstinspires.ftc.teamcode.Mechanisms;
 
-import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry;
-
 import com.pedropathing.math.Pose;
 
 public class ShootingZone {
@@ -27,10 +25,6 @@ public class ShootingZone {
 
         return checkLine1 && checkLine2;
 
-    }
-    public void update(Pose robotPose) {
-        boolean inShootingZone = isInside(robotPose);
-        telemetry.addData("In Shooting Zone", inShootingZone);
     }
 
 }
