@@ -44,11 +44,12 @@ public class TeleOP extends LinearOpMode {
         beam = new Beam(hardwareMap, telemetry);
         intake = new Intake(hardwareMap, telemetry, beam);
         hood2 = new Hood2(hardwareMap, telemetry);
-        turretNew = new TurretNew(hardwareMap, telemetry);
-        autoShooter = new AutoShooter(hardwareMap, telemetry, intake, beam);
         follower = Constants.create(hardwareMap);
         Pose startPose = new Pose(11, 11, Math.toRadians(0));
         follower.setPose(startPose);
+        turretNew = new TurretNew(hardwareMap, telemetry, follower);
+        autoShooter = new AutoShooter(hardwareMap, telemetry, intake, beam);
+
         shootingZone = new ShootingZone(telemetry);
 
 

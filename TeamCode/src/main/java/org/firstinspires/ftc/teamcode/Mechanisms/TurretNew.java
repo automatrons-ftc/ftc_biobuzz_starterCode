@@ -1,6 +1,8 @@
 package org.firstinspires.ftc.teamcode.Mechanisms;
 
 import com.pedropathing.math.Pose;
+import com.pedropathing.math.Velocity;
+import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -12,6 +14,7 @@ public class TurretNew {
     private DcMotorEx turretMotor;
     private Telemetry telemetry;
     private final PIDF pidf;
+    private Follower follower;
 
     private final double TICKS_PER_DEGREE = 6.5;
     private final double CENTER_OFFSET = 156;
@@ -37,8 +40,9 @@ public class TurretNew {
     private boolean wasPressedAim = false;
 
 
-    public TurretNew(HardwareMap hm, Telemetry telemetry) {
+    public TurretNew(HardwareMap hm, Telemetry telemetry, Follower follower) {
         this.telemetry = telemetry;
+        this.follower = follower;
 
         turretMotor = hm.get(DcMotorEx.class, "rotary");
 
@@ -97,6 +101,13 @@ public class TurretNew {
         double robotX = robotPose.x();
         double robotY = robotPose.y();
 
+        Velocity fieldVelocity = follower.velocity();
+        double xVelocity = fieldVelocity.vx;
+        double yVelocity = fieldVelocity.vy;
+        double angularVelocity = fieldVelocity.omega;
+
+        double speed = Math.hypot(fieldVelocity.vx, fieldVelocity.vy);
+
         double robotHeading = Math.toDegrees(
                 robotPose.heading()
         );
@@ -106,9 +117,19 @@ public class TurretNew {
         double dx = goalX - robotX;
         double dy = goalY - robotY;
 
+        double distanceToGoal = Math.sqrt(dx * dx + dy * dy);
+
         double goalAngle = Math.toDegrees(
                 Math.atan2(dy, dx)
         );
+
+        double rotadj = 0;
+
+        if (distanceToGoal > 0.001) { //failsafe an einai 0 kai koblarei
+            rotadj = (dy * xVelocity - dx * yVelocity)
+                    / (distanceToGoal * distanceToGoal);
+        }
+
 
 
         double turretAngle = goalAngle - robotHeading;
@@ -130,7 +151,7 @@ public class TurretNew {
                         * TICKS_PER_DEGREE
         );
 
-        runPID(desiredPosition);
+        runPID(desiredPosition, rotadj);
 
         telemetry.addData("Robot X", robotX);
         telemetry.addData("Robot Y", robotY);
@@ -197,7 +218,7 @@ public class TurretNew {
         );
     }
 
-    private void runPID(int desiredPosition) {
+    private void runPID(int desiredPosition, double rotadj) {
 
         int currentPosition =
                 turretMotor.getCurrentPosition();
@@ -207,7 +228,9 @@ public class TurretNew {
                 currentPosition
         );
 
-        turretMotor.setPower(power);
+        double Fpower = power - (1*rotadj); //to prosimo mporei na allaxei analogos me to pia pleura einai to thetiko tou turret, kai also to 0.1 einai h stathera
+
+        turretMotor.setPower(Fpower);
 
         double error = desiredPosition - currentPosition;
 
@@ -217,5 +240,7 @@ public class TurretNew {
 //        );
 
         telemetry.addData("Turret Power", power);
+        telemetry.addData("Turret RotAdj", rotadj);
+        telemetry.addData("Turret FPower", Fpower);
     }
 }
