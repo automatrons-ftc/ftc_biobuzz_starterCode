@@ -17,6 +17,8 @@ import org.firstinspires.ftc.teamcode.Tools.Pedro.Constants;
 import org.firstinspires.ftc.teamcode.Mechanisms.ShootingZone;
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
+import com.pedropathing.api.PoseFactory;
+import com.pedropathing.math.Pose;
 
 @TeleOp(name="OpMode 1", group="Linear OpMode")
 public class TeleOP extends LinearOpMode {
@@ -30,21 +32,26 @@ public class TeleOP extends LinearOpMode {
     private TurretNew turretNew;
     private AutoShooter autoShooter;
     private Follower follower;
+    private ShootingZone shootingZone;
 
 
     @Override
     public void runOpMode() {
 
         telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
-
         drivetrain = new Drivetrain(hardwareMap, telemetry);
         imu = new RobotIMU(hardwareMap, telemetry);
         beam = new Beam(hardwareMap, telemetry);
         intake = new Intake(hardwareMap, telemetry, beam);
         hood2 = new Hood2(hardwareMap, telemetry);
-        follower = Constants.create(hardwareMap);
         turretNew = new TurretNew(hardwareMap, telemetry);
         autoShooter = new AutoShooter(hardwareMap, telemetry, intake, beam);
+        follower = Constants.create(hardwareMap);
+        Pose startPose = new Pose(11, 11, Math.toRadians(0));
+        follower.setPose(startPose);
+        shootingZone = new ShootingZone(telemetry);
+
+
         waitForStart();
 
         while (opModeIsActive()) {
@@ -62,6 +69,7 @@ public class TeleOP extends LinearOpMode {
 
 
             follower.update();
+            shootingZone.update(follower.pose());
 
             double basketX = 45;
             double basketY = 45;
@@ -73,8 +81,7 @@ public class TeleOP extends LinearOpMode {
                     gamepad1.options,
                     gamepad1.y
             );
-            boolean inShootingZone = ShootingZone.isInside(follower.pose());
-            telemetry.addData("In Shooting Zone", inShootingZone);
+
             beam.update();
             intake.update(gamepad1.right_bumper);
             autoShooter.update(gamepad1.left_bumper);
