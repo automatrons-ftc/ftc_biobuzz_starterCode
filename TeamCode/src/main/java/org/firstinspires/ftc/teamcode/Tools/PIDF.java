@@ -7,10 +7,10 @@ import com.qualcomm.robotcore.util.Range;
 @Config
 public class PIDF {
 
-    public static double k_p = 0.008;
-    public static double k_i = 0.003;
-    public static double k_d = 0.0007;
-    public static double k_f = 0.0;
+    public static double k_p = 0.008; //0.008
+    public static double k_i = 0.003; //0.003
+    public static double k_d = 0.0007; //0.0007
+    public static double k_f = 0.0; //0.0
 
     public static double MAX_INTEGRAL = 0.3;
 

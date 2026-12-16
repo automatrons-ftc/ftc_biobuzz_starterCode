@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.Mechanisms;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.pedropathing.math.Pose;
 import com.pedropathing.math.Velocity;
 import com.pedropathing.follower.Follower;
@@ -10,6 +11,7 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.teamcode.Tools.PIDF;
 
+@Config
 public class TurretNew {
     private DcMotorEx turretMotor;
     private Telemetry telemetry;
@@ -228,7 +230,8 @@ public class TurretNew {
                 currentPosition
         );
 
-        double Fpower = power - (1*rotadj); //to prosimo mporei na allaxei analogos me to pia pleura einai to thetiko tou turret, kai also to 0.1 einai h stathera
+        double Fpower = power + (1*rotadj);
+        //has to be not 0 ------to prosimo mporei na allaxei analogos me to pia pleura einai to thetiko tou turret, kai also to 0.1 einai h stathera
 
         turretMotor.setPower(Fpower);
 
@@ -238,9 +241,11 @@ public class TurretNew {
 //                "Turret Error (degrees)",
 //                error / TICKS_PER_DEGREE
 //        );
-
+//bla bla
         telemetry.addData("Turret Power", power);
         telemetry.addData("Turret RotAdj", rotadj);
         telemetry.addData("Turret FPower", Fpower);
+        telemetry.addData("Turret Desired Position", desiredPosition);
+        telemetry.addData("Turret Current Position", currentPosition);
     }
 }
