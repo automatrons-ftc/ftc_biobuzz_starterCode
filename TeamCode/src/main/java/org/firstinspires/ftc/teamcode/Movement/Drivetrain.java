@@ -44,7 +44,7 @@ public class Drivetrain {
         motors[3].setDirection(DcMotor.Direction.FORWARD);
     }
 
-    public void update(double forward, double strafe, double rotate, double heading, boolean driveModeButton, double booster) {
+    public void update(double forward, double strafe, double rotate, double heading, boolean driveModeButton, double slowmode) {
 
         if (driveModeButton && !prevDriveModeButton) {
             setState(state == State.FIELD_CENTRIC ? State.ROBOT_CENTRIC : State.FIELD_CENTRIC);
@@ -54,7 +54,7 @@ public class Drivetrain {
 
         // scaling the speed of the robot: default is 50%
         // the other 50% is scaled according to the pressure on R2
-        double speed = 1 - (booster * 0.5);
+        double speed = 1 - (slowmode * 0.5);
         forward *= speed;
         strafe *= speed;
         rotate *= speed;
@@ -66,6 +66,11 @@ public class Drivetrain {
         }
         telemetry.addData("Drive Mode", state);
         telemetry.addData("Speed", speed);
+
+        //CHECK for switching beetween field centric and robot centric drive ---To be removed leter it is ONLY for debugging
+        telemetry.addData("Drive Mode", state);
+        telemetry.addData("Y Button", driveModeButton);
+        telemetry.addData("Previous Y", prevDriveModeButton);
 
     }
 
@@ -116,8 +121,8 @@ public class Drivetrain {
         backLeftDrive.setPower(backLeftPower);
         backRightDrive.setPower(backRightPower);
 
-        telemetry.addData("Front left/Right", "%4.2f, %4.2f", frontLeftPower, frontRightPower);
-        telemetry.addData("Back  left/Right", "%4.2f, %4.2f", backLeftPower, backRightPower);
+        //telemetry.addData("Front left/Right", "%4.2f, %4.2f", frontLeftPower, frontRightPower);
+        //telemetry.addData("Back  left/Right", "%4.2f, %4.2f", backLeftPower, backRightPower);
     }
 
     public void setState(State state) {
