@@ -39,7 +39,7 @@ public class Turret {
         this.telemetry = telemetry;
         this.follower = follower;
 
-        turretMotor = hm.get(DcMotorEx.class, "rotary");
+        turretMotor = hm.get(DcMotorEx.class, "turret");
 
         turretMotor.setMode(
                 DcMotor.RunMode.STOP_AND_RESET_ENCODER

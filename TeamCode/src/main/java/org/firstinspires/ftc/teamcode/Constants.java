@@ -20,6 +20,7 @@ public class Constants {
 
         public static final double TICKS_PER_DEGREE = 6.5;
         public static final double CENTER_OFFSET = 156.0;
+        public static final double CENTER_OFFSET_0 = 0;
 
         public static final double MAX_ANGLE = 60.0;
         public static final double MIN_ANGLE = -60.0;
