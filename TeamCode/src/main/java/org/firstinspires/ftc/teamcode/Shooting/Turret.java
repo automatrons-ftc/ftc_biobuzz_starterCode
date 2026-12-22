@@ -11,16 +11,14 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.teamcode.ToolBox.PIDF;
 
+import org.firstinspires.ftc.teamcode.Constants;
+
 @Config
 public class Turret {
     private DcMotorEx turretMotor;
     private Telemetry telemetry;
     private final PIDF pidf;
-    private Follower follower;  
-    private final double TICKS_PER_DEGREE = 6.5;
-    private final double CENTER_OFFSET = 156;
-    private final double MAX_ANGLE = 60;
-    private final double MIN_ANGLE = -60;
+    private Follower follower;
 
     public enum ZeroingState {
         ZEROING,
@@ -29,8 +27,6 @@ public class Turret {
 
     private ZeroingState state = ZeroingState.ZEROING;
 
-    private final double STALL_POWER = 2.0; //se amber
-    private final long STALL_TIME = 200;// se milisec nomizo
     private long timeStart = 0; //arxiko time gia to zeroing
     private boolean timerLimit = false; //to orio tou zero
     //ta apo kato einai ta dio buttons to zero kai to on off dld
@@ -137,16 +133,16 @@ public class Turret {
                 % 360 - 180;
 
         double limitedAngle = Math.max(
-                MIN_ANGLE,
-                Math.min(MAX_ANGLE, turretAngle)
+                Constants.Turret.MIN_ANGLE,
+                Math.min(Constants.Turret.MAX_ANGLE, turretAngle)
         );
 
         boolean canAimAtGoal =
                 Math.abs(turretAngle - limitedAngle) < 0.001;
 
         int desiredPosition = (int) Math.round(
-                (limitedAngle - CENTER_OFFSET)
-                        * TICKS_PER_DEGREE
+                (limitedAngle - Constants.Turret.CENTER_OFFSET)
+                        * Constants.Turret.TICKS_PER_DEGREE
         );
 
         runPID(desiredPosition, rotadj);
@@ -157,10 +153,10 @@ public class Turret {
 
     private void zeroing() {
 
-        turretMotor.setPower(0.3);
+        turretMotor.setPower(Constants.Turret.ZEROING_POWER);
 
         if (turretMotor.getCurrent(CurrentUnit.AMPS)
-                >= STALL_POWER) {
+                >= Constants.Turret.STALL_CURRENT) {
 
             if (!timerLimit) {
 
@@ -168,7 +164,7 @@ public class Turret {
                 timeStart = System.currentTimeMillis();
 
             } else if (System.currentTimeMillis() - timeStart
-                    >= STALL_TIME) {
+                    >= Constants.Turret.STALL_TIME_MS) {
 
                 turretMotor.setPower(0);
 
@@ -216,7 +212,7 @@ public class Turret {
 
         double error = desiredPosition - currentPosition;
 
-        telemetry.addData("Turret Error (degrees)", error / TICKS_PER_DEGREE);
+        telemetry.addData("Turret Error (degrees)", error / Constants.Turret.TICKS_PER_DEGREE);
         telemetry.addData("Turret Power", power);
         telemetry.addData("Turret RotAdj", rotadj);
         telemetry.addData("Turret FPower", Fpower);

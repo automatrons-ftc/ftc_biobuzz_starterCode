@@ -2,17 +2,13 @@
 package org.firstinspires.ftc.teamcode.Shooting;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.Constants;
+
 import com.pedropathing.math.Pose;
 
 public class ShootingZone {
 
     private Telemetry telemetry;
-
-    private static final double G1 = 1;
-    private static final double T1 = 0.0;
-
-    private static final double G2 = -1;
-    private static final double T2 = 130.0;
 
     // Constructor
     public ShootingZone(Telemetry telemetry) {
@@ -24,8 +20,13 @@ public class ShootingZone {
         double x = robotPose.x();
         double y = robotPose.y();
 
-        double line1 = G1 * x + T1;
-        double line2 = G2 * x + T2;
+        double line1 =
+                Constants.ShootingZone.G1 * x
+                        + Constants.ShootingZone.T1;
+
+        double line2 =
+                Constants.ShootingZone.G2 * x
+                        + Constants.ShootingZone.T2;
 
         boolean checkLine1 = y <= line1;
         boolean checkLine2 = y <= line2;
